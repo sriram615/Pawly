@@ -1,0 +1,66 @@
+@baseUrl = http://localhost:3000
+@accessToken = {{login.response.body.accessToken}}
+
+### 1. Register User
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Jane Owner",
+  "email": "jane@example.com",
+  "phone": "+1234567890",
+  "password": "password123",
+  "is_walker": false
+}
+
+### 2. Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "jane@example.com",
+  "password": "password123"
+}
+
+### 3. Add Pet
+POST {{baseUrl}}/pets
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Buddy",
+  "size_category": "medium",
+  "special_needs": ["medical"]
+}
+
+### 4. Estimate Pricing
+POST {{baseUrl}}/pricing/estimate
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "duration_min": 30,
+  "size_category": "medium",
+  "slot": "morning",
+  "dog_count": 1,
+  "special_needs": ["medical"],
+  "frequency": "once"
+}
+
+### 5. Create Booking
+POST {{baseUrl}}/bookings
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "pet_ids": ["PLACEHOLDER_PET_ID"],
+  "duration_min": 30,
+  "slot": "morning",
+  "scheduled_date": "2026-05-01",
+  "frequency": "once"
+}
+
+### 6. Get Available Walkers
+GET {{baseUrl}}/walkers/available?slot=morning&date=2026-05-01&pet_id=PLACEHOLDER_PET_ID&lat=40.7128&lng=-74.0060
+Authorization: Bearer {{accessToken}}

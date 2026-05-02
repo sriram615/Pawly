@@ -1,0 +1,23 @@
+INSERT INTO pricing_config (key, value, description) VALUES
+('base_15min', 150, 'Base price for 15 min walk'),
+('base_30min', 250, 'Base price for 30 min walk'),
+('base_45min', 350, 'Base price for 45 min walk'),
+('base_60min', 450, 'Base price for 60 min walk'),
+('size_mult_small', 1.0, 'Multiplier for small dogs'),
+('size_mult_medium', 1.2, 'Multiplier for medium dogs'),
+('size_mult_large', 1.4, 'Multiplier for large dogs'),
+('size_mult_giant', 1.6, 'Multiplier for giant dogs'),
+('slot_mult_early', 1.10, 'Multiplier for early slot'),
+('slot_mult_morning', 1.00, 'Multiplier for morning slot'),
+('slot_mult_afternoon', 0.90, 'Multiplier for afternoon slot'),
+('slot_mult_evening', 1.15, 'Multiplier for evening slot'),
+('slot_mult_night', 1.20, 'Multiplier for night slot'),
+('dogs_mult_2', 1.7, 'Multiplier for 2 dogs'),
+('dogs_mult_3', 2.2, 'Multiplier for 3 or more dogs'),
+('discount_3week', 0.10, 'Discount for 3 times a week subscription'),
+('discount_5week', 0.15, 'Discount for 5 times a week subscription'),
+('discount_daily', 0.20, 'Discount for daily subscription'),
+('needs_fee_aggressive', 100, 'Additional fee for aggressive dogs'),
+('needs_fee_senior', 50, 'Additional fee for senior dogs'),
+('needs_fee_medical', 75, 'Additional fee for medical needs dogs')
+ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;
